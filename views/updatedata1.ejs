@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Existing Data</title>
+
+</head>
+<body>
+   
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Macondo&display=swap" rel="stylesheet">
+    <style>
+       .container{
+          display: flex;
+          height: 100vh;
+          gap: 10px;
+        }
+
+        .block2{
+        
+            background-color: aqua;
+            height: 80%;
+            margin-top: 5%;
+            border:solid black ;
+            flex: 3;
+            
+        }
+        .block1{
+            height: 80%;
+            border: solid black;
+            display:flex;
+            flex-direction: column;
+            margin-top: 5%;
+            flex: 1;
+            justify-content: space-around;
+            
+        }
+        button{
+            font-size: 2rem;
+            background-color: bisque;
+            margin: 10px;
+        }
+        .text{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80%;
+            font-family: "Caveat", cursive;
+            font-size: 50px;
+        } 
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="block1">
+                <form action="/updatedata" method="POST">
+                  <select name="item">
+                    <%if(locals.data1){ %>
+                     <% data1.forEach(element => {%>
+                       <option value=<%=element.item%>><%=element.item%></option>
+                     <%}); %>
+                    <%}%>
+                    </select>
+                    <button type="submit">update</button>
+                    
+                  </form>
+                  <form action="/addData" method="POST">
+                       <input type="text" style="display: none;" name="cate" value="<%=data2%>">
+                       <button type="submit">ADD Data</button>
+                  </form>
+                   <form action="/delete" method="POST">
+                       <select name="items">
+                         <%if(locals.data1){ %>
+                            <% data1.forEach(element => {%>
+                                <option value=<%=element.item%>><%=element.item%></option>
+                            <%}); %>
+                         <%}%>
+                        </select>
+                       <input type="text" style="display: none;" name="cate" value="<%=data2%>">
+                       <button type="submit">Delete</button>
+                  </form>
+                <form action="/">
+                    <button type="submit">Home </button>
+                </form>
+            
+        </div>
+        <div class="block2">
+            <div class="text">
+                Select Add  Data button or update data button as per your choice           
+            </div>
+           
+        </div>
+    </div>
+</body>
+</html>

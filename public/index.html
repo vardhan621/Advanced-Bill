@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Macondo&display=swap" rel="stylesheet">
+    <style>
+       .container{
+          display: flex;
+          height: 100vh;
+          gap: 10px;
+        }
+
+        .block2{
+        
+            background-color: aqua;
+            height: 80%;
+            margin-top: 5%;
+            border:solid black ;
+            flex: 3;
+            
+        }
+        .block1{
+            height: 80%;
+            border: solid black;
+            display:flex;
+            flex-direction: column;
+            margin-top: 5%;
+            flex: 1;
+            justify-content: space-around;
+            
+        }
+        button{
+            font-size: 2rem;
+            background-color: bisque;
+            margin: 10px;
+        }
+        .text{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80%;
+            font-family: "Caveat", cursive;
+            font-size: 50px;
+        } 
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="block1">
+            <form action="/create" method="POST">
+                <button type="submit"class="create">ADD New Category</button>
+            </form>
+            <form action="/update" method="POST">
+                <button type="submit" class="update">Update Data</button>
+            </form>
+            <form action="/viewdata" method="POST">   
+                <button type="submit" class="data">Existing Data</button>
+            </form>
+        </div>
+        <div class="block2">
+            <div class="text">
+                <h1>Welcome To Your Data Center</h1>
+            </div>
+           
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data</title>
+    <style>
+        form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            height: 100vh;
+            background-color: gold;
+        }
+        label{
+            font-size: 3rem;
+        }
+        input{
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="data">
+        <form action="/updatefinal" method="POST">
+            <%if(locals.data1 && locals.data2){%>
+                <label for="category">Category</label>
+                <input name="category" type="text" value="<%=data1%>">
+                <label for="Item">Product</label>
+                <input name="Item" type="text" value="<%=data2.item%>">
+                <label for="cost">Cost</label>
+                <input name="cost" type="text" value="<%=data2.cost%>">
+                <input name="upid" style="display: none;" value="<%=data2.sno%>">
+                <button type="submit">Submit</button>
+            <%}%>
+        </form>
+    </div>
+    
+</body>
+</html>

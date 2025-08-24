@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data</title>
+    <style>
+        form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            height: 100vh;
+            background-color: gold;
+        }
+        label{
+            font-size: 3rem;
+        }
+        input{
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="data">
+        <form action="/addData2" method="POST">
+            <label for="category">Category</label>
+            <input name="category" type="text" value="<%= data1 %>">
+            <label for="Item">Product</label>
+            <input name="Item" type="text" placeholder="Enter name of the Expense">
+            <label for="cost">Cost</label>
+            <input name="cost" type="text" placeholder="Enter Cost ">
+            <input type="text" style="display: none;" name="cate" value="<%=data2%>">
+            <button type="submit">Submit</button>
+           
+        </form>
+    </div>
+    
+</body>
+</html>
